@@ -254,8 +254,8 @@ public class RocketMqHeraAppConsumer {
 
         log.info("check members size === " + members.size());
 
-        if(members.size() > 100){
-            log.info("more than 100 members found from mq info by appId : {} and platform_type : {}, update members stop! ", appId, platFormType);
+        if(members.size() > 200){
+            log.info("more than 200 members found from mq info by appId : {} and platform_type : {}, update members stop! ", appId, platFormType);
             return;
         }
 
@@ -268,8 +268,8 @@ public class RocketMqHeraAppConsumer {
 //        role.setUser(member);
 
         Long count = heraAppRoleDao.count(role);
-        if(count != null && count.intValue() > 100){
-            log.info("more than 100 members has existed in db found by appId : {} and platform_type : {}, update members stop! ", appId, platFormType);
+        if(count != null && count.intValue() > 200){
+            log.info("more than 200 members has existed in db found by appId : {} and platform_type : {}, update members stop! ", appId, platFormType);
             return;
         }
 
